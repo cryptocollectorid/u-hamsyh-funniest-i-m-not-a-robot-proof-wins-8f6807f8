@@ -37,6 +37,10 @@ def check_entry(text: str) -> None:
         raise ValueError("entry must not have leading or trailing whitespace")
     if text.count(".") != 1 or not text.endswith("."):
         raise ValueError("entry must be exactly one sentence ending in '.'")
+    if "!" in text or "?" in text:
+        raise ValueError("entry must not contain '!' or '?' terminators")
+    if "\n" in text or "\r" in text:
+        raise ValueError("entry must be a single line with no newline or CR")
     words = word_count(text)
     if words > MAX_WORDS:
         raise ValueError(f"entry has {words} words, over the {MAX_WORDS} limit")
